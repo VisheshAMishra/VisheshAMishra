@@ -9,7 +9,14 @@ import urllib.request
 USER = "vishesh-akhil-mishra.4d2ffa8d"
 README = "Readme.md"
 WIDTH = 100
-MAX_BADGES = 0  # 0 = show all
+# Section title and the text to look for in the badge issuer, in display order.
+# Any other issuer gets its own section at the end.
+GROUPS = [
+    ("Altium", "altium"),
+    ("Google Cloud", "google"),
+    ("IBM", "ibm"),
+    ("Microsoft", "microsoft"),
+]
 START, END = "<!--START_SECTION:badges-->", "<!--END_SECTION:badges-->"
 
 
@@ -43,11 +50,34 @@ def render(badge):
     )
 
 
+def issuer_name(badge):
+    issuer = badge.get("issuer") or {}
+    for item in issuer.get("entities") or []:
+        name = (item.get("entity") or {}).get("name")
+        if name:
+            return name
+    return (issuer.get("summary") or "Other").removeprefix("issued by ")
+
+
+def group_title(badge):
+    name = issuer_name(badge)
+    for title, keyword in GROUPS:
+        if keyword in name.lower():
+            return title
+    return name
+
+
 def update(text, badges):
     badges = sorted(badges, key=lambda b: b.get("issued_at_date") or "", reverse=True)
-    if MAX_BADGES:
-        badges = badges[:MAX_BADGES]
-    block = f"{START}\n{' '.join(map(render, badges))}\n{END}"
+    sections = {title: [] for title, _ in GROUPS}
+    for badge in badges:
+        sections.setdefault(group_title(badge), []).append(render(badge))
+    body = "\n\n".join(
+        f"### {html.escape(title)}\n\n{' '.join(items)}"
+        for title, items in sections.items()
+        if items
+    )
+    block = f"{START}\n{body}\n{END}"
     new, count = re.subn(
         re.escape(START) + ".*?" + re.escape(END), lambda _: block, text, flags=re.S
     )
