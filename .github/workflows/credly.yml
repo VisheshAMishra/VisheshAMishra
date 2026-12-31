@@ -1,0 +1,25 @@
+name: Update Credly Badges
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # daily, 7:30 AM IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/credly.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: kpab/credly-readme@039c9717ca3fda5c26e9bc7f818b367b8d460800 # v1
+        with:
+          credly_user: vishesh-akhil-mishra.4d2ffa8d
+          readme_path: Readme.md
+          sort: LATEST
+          max_badges: 0 # 0 = show all
+          badge_width: 100
