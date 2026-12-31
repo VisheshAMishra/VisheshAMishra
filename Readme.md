@@ -33,6 +33,10 @@ I like to invent things. I work on hardware and software projects that aim to he
 | **Databases and CRM** | Oracle AI Database Foundations, Oracle Siebel CRM Foundations |
 | **Blockchain** | Hedera Certified Developer Associate, Hedera Certified Foundation |
 
+## 🎖️ Oracle Badges
+
+<img src="assets/oracle/agentic-ai-foundations.png" width="120" alt="Oracle Certified Foundations Associate, Agentic AI" title="Oracle Certified Foundations Associate, Agentic AI" /> <img src="assets/oracle/fusion-ai-agent-studio-foundations.png" width="120" alt="Oracle Certified Foundations Associate, Oracle Fusion AI Agent Studio" title="Oracle Certified Foundations Associate, Oracle Fusion AI Agent Studio" /> <img src="assets/oracle/ai-database-foundations.png" width="120" alt="Oracle Certified Foundations Associate, Oracle AI Database" title="Oracle Certified Foundations Associate, Oracle AI Database" /> <img src="assets/oracle/siebel-crm-foundations.png" width="120" alt="Oracle Certified Foundations Associate, Oracle Siebel CRM" title="Oracle Certified Foundations Associate, Oracle Siebel CRM" />
+
 ## 🏅 Credly Badges
 
 Click a badge to verify it on Credly.
