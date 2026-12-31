@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/credly.yml"]
+    paths: [".github/workflows/credly.yml", ".github/scripts/credly_badges.py"]
 
 permissions:
   contents: write
@@ -16,10 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: kpab/credly-readme@039c9717ca3fda5c26e9bc7f818b367b8d460800 # v1
-        with:
-          credly_user: vishesh-akhil-mishra.4d2ffa8d
-          readme_path: Readme.md
-          sort: LATEST
-          max_badges: 0 # 0 = show all
-          badge_width: 100
+      - run: python3 .github/scripts/credly_badges.py
+      - name: Save changes
+        run: |
+          if git diff --quiet -- Readme.md; then
+            echo "Badges already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update credly badges" -- Readme.md
+          git push
